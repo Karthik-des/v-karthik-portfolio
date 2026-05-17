@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiArrowTopRightOnSquare, HiXMark } from 'react-icons/hi2';
 import { FaGithub } from 'react-icons/fa';
@@ -167,8 +167,22 @@ function ProjectCard({ project, onOpen, index }) {
 
 export function Projects() {
   const revealRef = useGsapReveal();
-  const { projectFilter, setProjectFilter } = useApp();
+  const { projectFilter, setProjectFilter, setModalOpen } = useApp();
   const [selected, setSelected] = useState(null);
+
+  const handleOpen = (project) => {
+    setSelected(project);
+    setModalOpen(true);
+    document.body.style.overflow = 'hidden';
+    if (window.lenis) window.lenis.stop();
+  };
+
+  const handleClose = () => {
+    setSelected(null);
+    setModalOpen(false);
+    document.body.style.overflow = '';
+    if (window.lenis) window.lenis.start();
+  };
 
   const filtered =
     projectFilter === 'all'
@@ -208,7 +222,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 index={i}
-                onOpen={setSelected}
+                onOpen={handleOpen}
               />
             ))}
           </AnimatePresence>
@@ -217,7 +231,7 @@ export function Projects() {
 
       <AnimatePresence>
         {selected && (
-          <ProjectModal project={selected} onClose={() => setSelected(null)} />
+          <ProjectModal project={selected} onClose={handleClose} />
         )}
       </AnimatePresence>
     </section>

@@ -157,7 +157,7 @@ export function Hero() {
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
       >
-        <span className="text-[10px] tracking-[0.25em] uppercase font-medium">Scroll</span>
+        {/* <span className="text-[10px] tracking-[0.25em] uppercase font-medium">Scroll</span> */}
         <div className="w-px h-10 bg-gradient-to-b from-blue-500/40 to-transparent" />
       </motion.div>
     </section>

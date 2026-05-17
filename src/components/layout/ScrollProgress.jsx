@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { useApp } from '../../context/AppContext';
 
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const [percent, setPercent] = useState(0);
+  const { modalOpen } = useApp();
 
   useEffect(() => {
     return scrollYProgress.on('change', (v) => setPercent(Math.round(v * 100)));
   }, [scrollYProgress]);
+
+  if (modalOpen) return null;
 
   return (
     <>

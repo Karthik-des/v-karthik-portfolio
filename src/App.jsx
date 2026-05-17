@@ -67,7 +67,7 @@ function AppContent() {
       <AIAssistant />
       <DockNav />
 
-      <main className="relative z-10">
+      <main className="relative z-10 pb-24">
         <Hero />
         <Suspense fallback={<SectionFallback />}>
           <About />

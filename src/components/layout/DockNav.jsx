@@ -25,7 +25,7 @@ const icons = {
 
 export function DockNav() {
   const [active, setActive] = useState('hero');
-  const { openCommand } = useApp();
+  const { openCommand, modalOpen } = useApp();
 
   useEffect(() => {
     const sections = navLinks.map((l) => document.getElementById(l.id)).filter(Boolean);
@@ -41,9 +41,11 @@ export function DockNav() {
     return () => observer.disconnect();
   }, []);
 
+  if (modalOpen) return null;
+
   return (
     <motion.nav
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[180] glass-strong rounded-2xl px-2 py-2 flex items-center gap-1 shadow-2xl shadow-black/50"
+      className="fixed bottom-2 left-1/2 -translate-x-1/2 z-[180] glass-strong rounded-2xl px-1.5 py-1.5 flex items-center gap-0.5 shadow-xl shadow-black/30 w-auto pb-[env(safe-area-inset-bottom)]"
       initial={{ y: 100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 1.5, type: 'spring' }}
@@ -57,7 +59,7 @@ export function DockNav() {
             key={link.id}
             type="button"
             onClick={() => scrollToSection(link.id)}
-            className="relative p-3 rounded-xl transition-colors group cursor-pointer"
+            className="relative p-2 sm:p-3 rounded-xl transition-colors group cursor-pointer flex-shrink-0"
             aria-label={link.label}
             aria-current={isActive ? 'true' : undefined}
           >
@@ -71,19 +73,19 @@ export function DockNav() {
               )}
             </AnimatePresence>
             <Icon
-              className={`relative z-10 w-5 h-5 transition-colors ${isActive ? 'text-blue-400' : 'text-zinc-500 group-hover:text-zinc-300'}`}
+              className={`relative z-10 w-4 h-4 sm:w-5 sm:h-5 transition-colors ${isActive ? 'text-blue-400' : 'text-zinc-500 group-hover:text-zinc-300'}`}
             />
           </button>
         );
       })}
-      <div className="w-px h-6 bg-white/10 mx-1" />
+      <div className="w-px h-5 sm:h-6 bg-white/10 mx-0.5 sm:mx-1 flex-shrink-0" />
       <button
         type="button"
         onClick={openCommand}
-        className="p-3 rounded-xl text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer"
+        className="p-2 sm:p-3 rounded-xl text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors cursor-pointer flex-shrink-0"
         aria-label="Open command palette"
       >
-        <HiCommandLine className="w-5 h-5" />
+        <HiCommandLine className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
     </motion.nav>
   );

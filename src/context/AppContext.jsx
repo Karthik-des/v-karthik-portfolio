@@ -7,6 +7,7 @@ export function AppProvider({ children }) {
   const [commandOpen, setCommandOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
   const [projectFilter, setProjectFilter] = useState('all');
+  const [modalOpen, setModalOpen] = useState(false);
 
   const openCommand = useCallback(() => setCommandOpen(true), []);
   const closeCommand = useCallback(() => setCommandOpen(false), []);
@@ -24,6 +25,8 @@ export function AppProvider({ children }) {
         setChatOpen,
         projectFilter,
         setProjectFilter,
+        modalOpen,
+        setModalOpen,
       }}
     >
       {children}

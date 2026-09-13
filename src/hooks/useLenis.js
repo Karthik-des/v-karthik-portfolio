@@ -14,8 +14,6 @@ export function useLenis() {
       touchMultiplier: 2,
     });
 
-    window.lenis = lenis;
-
     lenis.on('scroll', ScrollTrigger.update);
 
     const raf = (time) => {
@@ -52,7 +50,6 @@ export function useLenis() {
     return () => {
       ScrollTrigger.defaults({ scroller: window });
       lenis.destroy();
-      window.lenis = null;
       ScrollTrigger.getAll().forEach((t) => t.kill());
     };
   }, []);

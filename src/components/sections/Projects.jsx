@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiArrowTopRightOnSquare, HiXMark } from 'react-icons/hi2';
 import { FaGithub } from 'react-icons/fa';
@@ -10,14 +10,58 @@ import { useGsapReveal } from '../../hooks/useGsapReveal';
 
 const filters = ['all', 'saas', 'mobile', 'enterprise'];
 
-function getCategory(id) {
-  if (id.includes('ride') || id.includes('dpc')) return 'mobile';
-  if (id.includes('school') || id.includes('resume')) return 'saas';
-  return 'enterprise';
+function getCategory(project) {
+  return project.category || 'enterprise';
+}
+
+function ProjectMedia({ src, alt, isActive }) {
+  const isVideo = src?.endsWith('.mp4') || src?.endsWith('.webm') || src?.endsWith('.mov');
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    if (videoRef.current && isVideo) {
+      if (isActive) {
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  }, [isActive, isVideo]);
+
+  if (isVideo) {
+    return (
+      <video
+        ref={videoRef}
+        src={src}
+        className="w-full h-full object-cover"
+        loop
+        muted
+        playsInline
+        aria-label={alt}
+      />
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      className="w-full h-full object-cover"
+      loading="lazy"
+    />
+  );
 }
 
 function ProjectModal({ project, onClose }) {
   if (!project) return null;
+
+  const stages = [
+    { key: 'idea', label: 'IDEA', desc: project.idea },
+    { key: 'think', label: 'THINK', desc: project.think },
+    { key: 'design', label: 'DESIGN', desc: project.design },
+    { key: 'engineer', label: 'ENGINEER', desc: project.engineer },
+    { key: 'ship', label: 'SHIP', desc: project.ship },
+  ];
 
   return (
     <motion.div
@@ -45,35 +89,32 @@ function ProjectModal({ project, onClose }) {
         </button>
 
         <span className="text-xs font-mono text-blue-400 uppercase tracking-widest">
-          Case Study
+          Build Process
         </span>
         <h3 className="font-display text-3xl font-bold text-white mt-2">{project.title}</h3>
         <p className="text-zinc-400 mt-2">{project.subtitle}</p>
+
+        {/* Project image */}
+        <div className="mt-6 rounded-2xl overflow-hidden border border-white/10 aspect-video bg-zinc-900">
+          <ProjectMedia
+            src={project.image}
+            alt={project.title}
+            isActive={true}
+          />
+        </div>
+
         <p className="text-zinc-300 mt-6 leading-relaxed">{project.description}</p>
 
-        <div className={`mt-8 h-48 rounded-2xl bg-gradient-to-br ${project.gradient} flex items-center justify-center border border-white/10`}>
-          <span className="font-display text-6xl font-bold opacity-20">{project.title[0]}</span>
-        </div>
-
-        <div className="mt-8 grid sm:grid-cols-3 gap-4">
-          {Object.entries(project.metrics).map(([key, val]) => (
-            <div key={key} className="glass rounded-xl p-4 text-center">
-              <div className="text-2xl font-bold text-gradient-accent">{val}</div>
-              <div className="text-xs text-zinc-500 uppercase mt-1">{key}</div>
+        {/* Build stages */}
+        <div className="mt-8 space-y-6">
+          {stages.map((stage) => (
+            <div key={stage.key}>
+              <span className="text-xs font-mono text-amber-400 uppercase tracking-widest">
+                {stage.label}
+              </span>
+              <p className="text-zinc-400 mt-2 text-sm leading-relaxed">{stage.desc}</p>
             </div>
           ))}
-        </div>
-
-        <div className="mt-8">
-          <h4 className="font-semibold text-white mb-3">Key Features</h4>
-          <ul className="grid sm:grid-cols-2 gap-2">
-            {project.features.map((f) => (
-              <li key={f} className="flex items-center gap-2 text-sm text-zinc-400">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-400" />
-                {f}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -84,49 +125,82 @@ function ProjectModal({ project, onClose }) {
           ))}
         </div>
 
-        <a
-          href={project.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 mt-8 text-blue-400 hover:text-blue-300"
-        >
-          <FaGithub /> View on GitHub
-        </a>
+        <div className="mt-8 flex flex-wrap gap-4">
+          {project.demo && (
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-white text-black font-medium text-sm rounded-lg hover:bg-zinc-200 transition-colors"
+            >
+              <HiArrowTopRightOnSquare className="w-4 h-4" />
+              Live Demo
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 glass text-zinc-300 font-medium text-sm rounded-lg hover:text-white transition-colors"
+            >
+              <FaGithub className="w-4 h-4" />
+              GitHub
+            </a>
+          )}
+        </div>
       </motion.div>
     </motion.div>
   );
 }
 
 function ProjectCard({ project, onOpen, index }) {
+  const [isHovered, setIsHovered] = useState(false);
+
   return (
     <motion.article
       layout
       data-reveal
       className="group cursor-pointer"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       onClick={() => onOpen(project)}
       whileHover={{ y: -8 }}
       transition={{ type: 'spring', stiffness: 300 }}
     >
       <GlassCard className="overflow-hidden h-full glow-border">
-        <div
-          className={`h-48 bg-gradient-to-br ${project.gradient} relative overflow-hidden`}
-        >
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,rgba(255,255,255,0.1),transparent)]" />
-          <motion.div
-            className="absolute inset-0 flex items-center justify-center"
-            whileHover={{ scale: 1.05 }}
-          >
-            <span
-              className="font-display text-7xl font-bold opacity-30"
-              style={{ color: project.accent }}
-            >
-              {project.title.charAt(0)}
+        {/* Project image */}
+        <div className="h-56 relative overflow-hidden bg-zinc-900">
+          <ProjectMedia
+            src={project.image}
+            alt={project.title}
+            isActive={isHovered}
+          />
+          {/* Gradient overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+          {/* Live badge */}
+          {project.demo && (
+            <div className="absolute top-4 left-4 flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/30">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+              <span className="text-[10px] font-mono text-emerald-400 uppercase">Live</span>
+            </div>
+          )}
+
+          {/* Category badge */}
+          <div className="absolute top-4 right-4">
+            <span className="text-[10px] px-2.5 py-1 rounded-full glass text-zinc-300 uppercase font-mono">
+              {project.category}
             </span>
-          </motion.div>
+          </div>
+
+          {/* Arrow icon on hover */}
           <motion.div
-            className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
+            className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity"
           >
-            <HiArrowTopRightOnSquare className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center">
+              <HiArrowTopRightOnSquare className="w-5 h-5 text-black" />
+            </div>
           </motion.div>
         </div>
 
@@ -139,7 +213,7 @@ function ProjectCard({ project, onOpen, index }) {
           <p className="text-zinc-400 text-sm mt-3 line-clamp-2">{project.description}</p>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
-            {project.tech.slice(0, 3).map((t) => (
+            {project.tech.slice(0, 4).map((t) => (
               <span
                 key={t}
                 className="text-[10px] px-2 py-0.5 rounded-md bg-white/5 text-zinc-400"
@@ -150,14 +224,24 @@ function ProjectCard({ project, onOpen, index }) {
           </div>
 
           <div className="mt-4 pt-4 border-t border-white/5 flex gap-4">
-            {Object.entries(project.metrics)
-              .slice(0, 2)
-              .map(([k, v]) => (
-                <div key={k}>
-                  <span className="text-lg font-bold text-white">{v}</span>
-                  <span className="text-xs text-zinc-500 ml-1 uppercase">{k}</span>
-                </div>
-              ))}
+            {project.demo && (
+              <a
+                href={project.demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <HiArrowTopRightOnSquare className="w-3.5 h-3.5" />
+                Live Demo
+              </a>
+            )}
+            <button
+              type="button"
+              className="text-xs text-zinc-500 hover:text-white flex items-center gap-1"
+            >
+              View Build &rarr;
+            </button>
           </div>
         </div>
       </GlassCard>
@@ -167,27 +251,13 @@ function ProjectCard({ project, onOpen, index }) {
 
 export function Projects() {
   const revealRef = useGsapReveal();
-  const { projectFilter, setProjectFilter, setModalOpen } = useApp();
+  const { projectFilter, setProjectFilter } = useApp();
   const [selected, setSelected] = useState(null);
-
-  const handleOpen = (project) => {
-    setSelected(project);
-    setModalOpen(true);
-    document.body.style.overflow = 'hidden';
-    if (window.lenis) window.lenis.stop();
-  };
-
-  const handleClose = () => {
-    setSelected(null);
-    setModalOpen(false);
-    document.body.style.overflow = '';
-    if (window.lenis) window.lenis.start();
-  };
 
   const filtered =
     projectFilter === 'all'
       ? projects
-      : projects.filter((p) => getCategory(p.id) === projectFilter);
+      : projects.filter((p) => getCategory(p) === projectFilter);
 
   return (
     <section id="projects" className="section-padding section-surface relative">
@@ -195,7 +265,7 @@ export function Projects() {
         <SectionHeading
           label="Projects"
           title="Products that ship impact"
-          subtitle="Startup-grade builds — from AI SaaS to real-time mobility platforms."
+          subtitle="Real projects with live demos — from e-commerce to mobile apps."
         />
 
         <div data-reveal className="flex flex-wrap gap-2 mb-12">
@@ -222,7 +292,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 index={i}
-                onOpen={handleOpen}
+                onOpen={setSelected}
               />
             ))}
           </AnimatePresence>
@@ -231,7 +301,7 @@ export function Projects() {
 
       <AnimatePresence>
         {selected && (
-          <ProjectModal project={selected} onClose={handleClose} />
+          <ProjectModal project={selected} onClose={() => setSelected(null)} />
         )}
       </AnimatePresence>
     </section>

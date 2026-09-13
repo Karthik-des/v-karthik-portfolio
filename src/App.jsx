@@ -24,9 +24,6 @@ const Projects = lazy(() =>
 const Experience = lazy(() =>
   import('./components/sections/Experience').then((m) => ({ default: m.Experience }))
 );
-const Certifications = lazy(() =>
-  import('./components/sections/Certifications').then((m) => ({ default: m.Certifications }))
-);
 const Contact = lazy(() =>
   import('./components/sections/Contact').then((m) => ({ default: m.Contact }))
 );
@@ -67,14 +64,13 @@ function AppContent() {
       <AIAssistant />
       <DockNav />
 
-      <main className="relative z-10 pb-24">
+      <main className="relative z-10">
         <Hero />
         <Suspense fallback={<SectionFallback />}>
           <About />
           <Skills />
           <Projects />
           <Experience />
-          <Certifications />
           <Contact />
         </Suspense>
       </main>

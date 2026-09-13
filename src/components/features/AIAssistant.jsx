@@ -26,13 +26,11 @@ function getReply(msg) {
 }
 
 export function AIAssistant() {
-  const { chatOpen, setChatOpen, modalOpen } = useApp();
+  const { chatOpen, setChatOpen } = useApp();
   const [messages, setMessages] = useState([
     { role: 'assistant', text: replies.default },
   ]);
   const [input, setInput] = useState('');
-
-  if (modalOpen) return null;
 
   const send = () => {
     if (!input.trim()) return;

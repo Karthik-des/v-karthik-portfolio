@@ -89,10 +89,10 @@ function ProjectModal({ project, onClose }) {
         exit={{ opacity: 0 }}
       />
 
-      {/* Explicitly White / Light Professional Modal Box */}
+      {/* Explicitly White / Light Professional Modal Box with safe top margin */}
       <motion.div
-        className="relative w-full max-w-4xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-zinc-200 shadow-2xl text-zinc-900 scrollbar-thin my-auto mb-24 md:mb-auto"
-        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        className="relative w-full max-w-4xl max-h-[80vh] md:max-h-[88vh] overflow-y-auto bg-white rounded-3xl p-6 sm:p-8 md:p-10 border border-zinc-200 shadow-2xl text-zinc-900 scrollbar-thin my-auto mt-16 md:mt-auto mb-24 md:mb-auto"
+        initial={{ opacity: 0, scale: 0.95, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 15 }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
@@ -345,8 +345,18 @@ function ProjectCard({ project, onOpen, index }) {
 
 export function Projects() {
   const revealRef = useGsapReveal();
-  const { projectFilter, setProjectFilter } = useApp();
+  const { projectFilter, setProjectFilter, setModalOpen } = useApp();
   const [selected, setSelected] = useState(null);
+
+  const handleOpen = (project) => {
+    setSelected(project);
+    setModalOpen(true);
+  };
+
+  const handleClose = () => {
+    setSelected(null);
+    setModalOpen(false);
+  };
 
   const filtered =
     projectFilter === 'all'
@@ -386,7 +396,7 @@ export function Projects() {
                 key={project.id}
                 project={project}
                 index={i}
-                onOpen={setSelected}
+                onOpen={handleOpen}
               />
             ))}
           </AnimatePresence>
@@ -395,7 +405,7 @@ export function Projects() {
 
       <AnimatePresence>
         {selected && (
-          <ProjectModal project={selected} onClose={() => setSelected(null)} />
+          <ProjectModal project={selected} onClose={handleClose} />
         )}
       </AnimatePresence>
     </section>

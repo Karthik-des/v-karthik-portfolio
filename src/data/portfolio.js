@@ -101,7 +101,7 @@ export const projects = [
       '/projects/10.jpeg',
     ],
     github: null,
-    demo: null,
+    demo: 'https://drive.google.com/file/d/13WgthJULAbyPICy1_YiDffDdTthzzUz9/view?usp=drivesdk',
     idea:
       'Pilgrims visiting the Godavari Pushkaralu festival needed a reliable digital companion to navigate crowded areas safely, find amenities, and report emergencies.',
     think:

@@ -79,33 +79,33 @@ function ProjectModal({ project, onClose }) {
     >
       {/* Backdrop with smooth blur */}
       <motion.div
-        className="absolute inset-0 bg-black/85 backdrop-blur-2xl"
+        className="absolute inset-0 bg-black/80 backdrop-blur-xl"
         onClick={onClose}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       />
 
-      {/* Next-Gen Modal Box with spring fly-in/fly-out */}
+      {/* Professional Modal Box */}
       <motion.div
-        className="relative w-full max-w-4xl max-h-[82vh] md:max-h-[90vh] overflow-y-auto bg-zinc-900/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 md:p-10 border border-white/15 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-blue-500/10 text-white scrollbar-thin my-auto mb-24 md:mb-auto"
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
+        className="relative w-full max-w-4xl max-h-[85vh] md:max-h-[90vh] overflow-y-auto bg-zinc-950/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 md:p-10 border border-white/15 shadow-2xl text-white scrollbar-thin my-auto mb-24 md:mb-auto"
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 20 }}
-        transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+        exit={{ opacity: 0, scale: 0.95, y: 15 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Sticky Header with Close Button */}
-        <div className="sticky top-0 z-20 pb-4 mb-2 bg-zinc-900/95 backdrop-blur-xl border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3 flex-wrap pr-12">
-            <span className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase tracking-widest font-semibold">
+        {/* Sticky Header with Badges & Close Button in flow */}
+        <div className="sticky top-0 z-20 pb-4 mb-4 bg-zinc-950/95 backdrop-blur-xl border-b border-white/10 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap">
+            <span className="px-3 py-1 rounded-full text-xs font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase tracking-widest font-semibold">
               {project.category}
             </span>
             {project.demo && (
-              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live
+                Live Production
               </span>
             )}
           </div>
@@ -113,18 +113,18 @@ function ProjectModal({ project, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-0 w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all shadow-lg cursor-pointer"
-            aria-label="Close"
+            className="flex-shrink-0 w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/25 transition-all shadow-md cursor-pointer"
+            aria-label="Close modal"
           >
             <HiXMark className="w-5 h-5" />
           </button>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-2 tracking-tight">{project.title}</h3>
+        <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight">{project.title}</h3>
         <p className="text-zinc-400 text-sm sm:text-base md:text-lg mt-1 font-light">{project.subtitle}</p>
 
         {/* Cinematic Active Preview Box */}
-        <div className="mt-5 rounded-2xl overflow-hidden border border-white/15 aspect-video bg-zinc-950 shadow-2xl relative group">
+        <div className="mt-6 rounded-2xl overflow-hidden border border-white/15 aspect-video bg-zinc-900 shadow-2xl relative group">
           <motion.div
             key={activeImage}
             initial={{ opacity: 0, scale: 1.02 }}
@@ -138,7 +138,7 @@ function ProjectModal({ project, onClose }) {
               isActive={true}
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-50 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-40 pointer-events-none" />
         </div>
 
         {/* Screenshots Thumbnail Strip (if available) */}
@@ -148,7 +148,7 @@ function ProjectModal({ project, onClose }) {
               <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest flex items-center gap-2">
                 <HiCpuChip className="w-4 h-4 text-blue-400" /> App Screenshots ({project.screenshots.length})
               </span>
-              <span className="text-xs font-mono text-zinc-500">Tap to view</span>
+              <span className="text-xs font-mono text-zinc-500">Tap to inspect</span>
             </div>
             <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-thin">
               {project.screenshots.map((shot, idx) => (
@@ -193,7 +193,7 @@ function ProjectModal({ project, onClose }) {
           </h4>
           <div className="grid gap-3">
             {stages.map((stage) => (
-              <div key={stage.key} className="bg-zinc-950/60 p-4 sm:p-5 rounded-2xl border border-white/10">
+              <div key={stage.key} className="bg-zinc-900/80 p-4 sm:p-5 rounded-2xl border border-white/10">
                 <span className="text-xs font-mono text-blue-400 uppercase tracking-widest font-bold">
                   {stage.label}
                 </span>

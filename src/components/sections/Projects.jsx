@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiArrowTopRightOnSquare, HiXMark, HiSparkles, HiCommandLine, HiCpuChip } from 'react-icons/hi2';
+import { HiArrowTopRightOnSquare, HiXMark, HiSparkles, HiCpuChip } from 'react-icons/hi2';
 import { FaGithub } from 'react-icons/fa';
 import { SectionHeading } from '../ui/SectionHeading';
 import { GlassCard } from '../ui/GlassCard';
@@ -71,7 +71,7 @@ function ProjectModal({ project, onClose }) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-[400] flex items-center justify-center p-4 md:p-6"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 md:p-6 overflow-y-auto"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -88,7 +88,7 @@ function ProjectModal({ project, onClose }) {
 
       {/* Next-Gen Modal Box with spring fly-in/fly-out */}
       <motion.div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-zinc-900/90 backdrop-blur-2xl rounded-3xl p-6 md:p-10 border border-white/15 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-blue-500/10 text-white scrollbar-thin"
+        className="relative w-full max-w-4xl max-h-[82vh] md:max-h-[90vh] overflow-y-auto bg-zinc-900/95 backdrop-blur-2xl rounded-3xl p-5 sm:p-6 md:p-10 border border-white/15 shadow-[0_0_80px_rgba(0,0,0,0.9)] shadow-blue-500/10 text-white scrollbar-thin my-auto mb-24 md:mb-auto"
         initial={{ opacity: 0, scale: 0.9, y: 30 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 20 }}
@@ -96,34 +96,35 @@ function ProjectModal({ project, onClose }) {
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={onClose}
-          className="absolute top-6 right-6 w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all shadow-lg"
-          aria-label="Close"
-        >
-          <HiXMark className="w-6 h-6" />
-        </button>
-
-        {/* Header Badges */}
-        <div className="flex items-center gap-3">
-          <span className="px-3.5 py-1.5 rounded-full text-xs font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase tracking-widest font-semibold">
-            {project.category}
-          </span>
-          {project.demo && (
-            <span className="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Live Production
+        {/* Sticky Header with Close Button */}
+        <div className="sticky top-0 z-20 pb-4 mb-2 bg-zinc-900/95 backdrop-blur-xl border-b border-white/10 flex items-center justify-between">
+          <div className="flex items-center gap-2 sm:gap-3 flex-wrap pr-12">
+            <span className="px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase tracking-widest font-semibold">
+              {project.category}
             </span>
-          )}
+            {project.demo && (
+              <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Live
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="absolute right-0 w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white/20 transition-all shadow-lg cursor-pointer"
+            aria-label="Close"
+          >
+            <HiXMark className="w-5 h-5" />
+          </button>
         </div>
 
-        <h3 className="font-display text-3xl md:text-4xl font-extrabold text-white mt-4 tracking-tight">{project.title}</h3>
-        <p className="text-zinc-400 text-base md:text-lg mt-1 font-light">{project.subtitle}</p>
+        <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-extrabold text-white mt-2 tracking-tight">{project.title}</h3>
+        <p className="text-zinc-400 text-sm sm:text-base md:text-lg mt-1 font-light">{project.subtitle}</p>
 
         {/* Cinematic Active Preview Box */}
-        <div className="mt-6 rounded-2xl overflow-hidden border border-white/15 aspect-video bg-zinc-950 shadow-2xl relative group">
+        <div className="mt-5 rounded-2xl overflow-hidden border border-white/15 aspect-video bg-zinc-950 shadow-2xl relative group">
           <motion.div
             key={activeImage}
             initial={{ opacity: 0, scale: 1.02 }}
@@ -145,17 +146,17 @@ function ProjectModal({ project, onClose }) {
           <div className="mt-6">
             <div className="flex items-center justify-between mb-3">
               <span className="text-xs font-mono text-zinc-400 uppercase tracking-widest flex items-center gap-2">
-                <HiCpuChip className="w-4 h-4 text-blue-400" /> App Screenshots Gallery ({project.screenshots.length})
+                <HiCpuChip className="w-4 h-4 text-blue-400" /> App Screenshots ({project.screenshots.length})
               </span>
-              <span className="text-xs font-mono text-zinc-500">Click thumbnail to inspect</span>
+              <span className="text-xs font-mono text-zinc-500">Tap to view</span>
             </div>
-            <div className="flex gap-3 overflow-x-auto pb-3 scrollbar-thin">
+            <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-thin">
               {project.screenshots.map((shot, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setActiveImage(shot)}
-                  className={`relative flex-shrink-0 w-20 h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
+                  className={`relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition-all duration-300 ${
                     activeImage === shot
                       ? 'border-blue-500 scale-105 shadow-lg shadow-blue-500/30 ring-2 ring-blue-500/50'
                       : 'border-white/10 opacity-60 hover:opacity-100 hover:border-white/30'
@@ -168,7 +169,7 @@ function ProjectModal({ project, onClose }) {
           </div>
         )}
 
-        <p className="text-zinc-300 mt-6 text-base md:text-lg leading-relaxed font-light">{project.description}</p>
+        <p className="text-zinc-300 mt-6 text-sm sm:text-base md:text-lg leading-relaxed font-light">{project.description}</p>
 
         {/* Features list */}
         {project.features && (
@@ -176,7 +177,7 @@ function ProjectModal({ project, onClose }) {
             <h4 className="text-xs font-mono text-zinc-400 uppercase tracking-wider mb-3">Key Highlights & Modules</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {project.features.map((f, i) => (
-                <div key={i} className="flex items-center gap-2.5 text-sm text-zinc-300 bg-white/5 px-4 py-3 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+                <div key={i} className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-300 bg-white/5 px-4 py-3 rounded-xl border border-white/5">
                   <span className="w-2 h-2 rounded-full bg-blue-400 flex-shrink-0" />
                   <span>{f}</span>
                 </div>
@@ -192,11 +193,11 @@ function ProjectModal({ project, onClose }) {
           </h4>
           <div className="grid gap-3">
             {stages.map((stage) => (
-              <div key={stage.key} className="bg-zinc-950/60 p-5 rounded-2xl border border-white/10 hover:border-white/20 transition-all">
+              <div key={stage.key} className="bg-zinc-950/60 p-4 sm:p-5 rounded-2xl border border-white/10">
                 <span className="text-xs font-mono text-blue-400 uppercase tracking-widest font-bold">
                   {stage.label}
                 </span>
-                <p className="text-zinc-300 mt-2 text-sm leading-relaxed font-light">{stage.desc}</p>
+                <p className="text-zinc-300 mt-2 text-xs sm:text-sm leading-relaxed font-light">{stage.desc}</p>
               </div>
             ))}
           </div>
@@ -205,20 +206,20 @@ function ProjectModal({ project, onClose }) {
         {/* Tech Stack */}
         <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-2">
           {project.tech.map((t) => (
-            <span key={t} className="px-3.5 py-1.5 text-xs font-mono rounded-xl bg-white/5 text-zinc-300 border border-white/10">
+            <span key={t} className="px-3 py-1.5 text-xs font-mono rounded-xl bg-white/5 text-zinc-300 border border-white/10">
               {t}
             </span>
           ))}
         </div>
 
         {/* Action Buttons */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-4">
+        <div className="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-4 pb-4">
           {project.demo && (
             <a
               href={project.demo}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium text-sm rounded-xl hover:from-blue-500 hover:to-indigo-500 transition-all shadow-xl shadow-blue-500/30 hover:scale-[1.02]"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-medium text-xs sm:text-sm rounded-xl hover:from-blue-500 hover:to-indigo-500 transition-all shadow-xl shadow-blue-500/30"
             >
               <HiArrowTopRightOnSquare className="w-4 h-4" />
               {project.id === 'godavari-pushkaralu' ? 'Download APK from Drive' : 'Visit Live Site'}
@@ -229,7 +230,7 @@ function ProjectModal({ project, onClose }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/5 border border-white/10 text-zinc-300 font-medium text-sm rounded-xl hover:text-white hover:bg-white/10 hover:border-white/25 transition-all"
+              className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/5 border border-white/10 text-zinc-300 font-medium text-xs sm:text-sm rounded-xl hover:text-white hover:bg-white/10 transition-all"
             >
               <FaGithub className="w-4 h-4" />
               Source Code

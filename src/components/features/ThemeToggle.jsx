@@ -1,9 +1,13 @@
 import { motion } from 'framer-motion';
 import { HiSun, HiMoon } from 'react-icons/hi2';
 import { useTheme } from '../../context/ThemeContext';
+import { useApp } from '../../context/AppContext';
 
 export function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
+  const { modalOpen } = useApp();
+
+  if (modalOpen) return null;
 
   return (
     <motion.button

@@ -1,7 +1,7 @@
 export const personal = {
   name: 'V Karthik',
   role: 'Full Stack Developer & Freelancer',
-  avatar: '/Myimage.jpg',
+  avatar: '/my_Photo.jpg',
   tagline: 'Full Stack Developer with 1.5+ years of freelance & client project experience, now seeking a full-time role to build impactful products.',
   email: 'karthikvenkatesh7258@gmail.com',
   github: 'https://github.com',
@@ -11,12 +11,12 @@ export const personal = {
   available: true,
   status: 'Open to Full-Time Roles',
   experience: '1.5+',
-  projectsDelivered: '12+',
+  projectsDelivered: '9+',
 };
 
 export const stats = [
   { label: 'Years Learning', value: 3, suffix: '+' },
-  { label: 'Projects Completed', value: 12, suffix: '+' },
+  { label: 'Client Projects Delivered', value: 9, suffix: '+' },
   { label: 'Technologies', value: 25, suffix: '+' },
 ];
 
@@ -73,6 +73,47 @@ export const skills = {
 
 export const projects = [
   {
+    id: 'godavari-pushkaralu',
+    title: 'Godavari Pushkaralu',
+    subtitle: 'Mobile & Backend · Smart Pilgrim & Crowd Management Platform',
+    category: 'mobile',
+    description:
+      'A mobile app and backend for pilgrims at the Godavari Pushkaralu festival. It helps them find places, navigate crowded areas safely, check crowd density, call emergency SOS, and report missing persons.',
+    tech: ['React Native', 'Expo', 'TypeScript', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
+    features: [
+      'Live pilgrim map & OSRM routing',
+      'Real-time crowd level monitoring (LOW to CLOSED)',
+      'One-tap Emergency SOS alerts',
+      'Missing persons reporting desk with photo upload',
+      'Bilingual support (English & Telugu)',
+    ],
+    image: '/projects/1.jpeg',
+    screenshots: [
+      '/projects/1.jpeg',
+      '/projects/2.jpeg',
+      '/projects/3.jpeg',
+      '/projects/4.jpeg',
+      '/projects/5.jpeg',
+      '/projects/6.jpeg',
+      '/projects/7.jpeg',
+      '/projects/8.jpeg',
+      '/projects/9.jpeg',
+      '/projects/10.jpeg',
+    ],
+    github: null,
+    demo: null,
+    idea:
+      'Pilgrims visiting the Godavari Pushkaralu festival needed a reliable digital companion to navigate crowded areas safely, find amenities, and report emergencies.',
+    think:
+      'Built a robust React Native app paired with a scalable Node.js + Express + Prisma backend. Implemented offline-first AsyncStorage caching for weak network zones.',
+    design:
+      'Mobile-first intuitive interface designed for festivalgoers, featuring quick access to maps, emergency SOS, and missing persons desks.',
+    engineer:
+      'React Native (Expo SDK 58) with TypeScript frontend. Node.js backend using Prisma ORM with PostgreSQL 17 on Render. Integrated Leaflet maps and OSRM routing.',
+    ship:
+      'Built and packaged Android APK via Expo EAS Build with comprehensive backend API and database architecture.',
+  },
+  {
     id: 'sampriti-botanicals',
     title: 'Sampriti Botanicals',
     subtitle: 'E-Commerce · International botanical brand platform',
@@ -101,6 +142,35 @@ export const projects = [
       'Next.js frontend with Node.js + Express.js backend and MySQL database. REST API architecture. Implemented customer authentication, admin dashboard, PayPal payment integration.',
     ship:
       'Delivered a complete international e-commerce platform with product catalogue, shopping cart, wishlist, customer accounts, checkout, PayPal payments, and admin dashboard. Currently live.',
+  },
+  {
+    id: 'shorinryu-bukenkan',
+    title: 'Shorinryu Bukenkan',
+    subtitle: 'Organization · Authentic Okinawan karate & kobudo platform',
+    category: 'enterprise',
+    description:
+      'Comprehensive web platform for Shorinryu Bukenkan Karate-Do and Ryu-Kyu Kobudo of India (World headquarters Okinawa, Japan) featuring masters, achievements, dojos, weapons gallery, and events.',
+    tech: ['React.js', 'Tailwind CSS', 'Vite', 'Node.js'],
+    features: [
+      'Master profiles & history',
+      'Achievements & timeline',
+      'Dojo location directory',
+      'Traditional weapons gallery',
+      'Events & seminar management',
+    ],
+    image: '/project-shorinryu.png',
+    github: null,
+    demo: 'https://shorinryubukenkan.com/',
+    idea:
+      'An authentic Okinawan karate organization required a professional digital headquarters to showcase their lineage, dojos, and events.',
+    think:
+      'Designed an immersive, respectful digital experience highlighting martial arts heritage with fast performance and sleek typography.',
+    design:
+      'Clean martial arts aesthetic with rich imagery, gold accents, dark mode styling, and easy navigation across historical sections.',
+    engineer:
+      'React.js and Tailwind CSS with Vite. Fully responsive layout with smooth transitions, interactive galleries, and contact integration.',
+    ship:
+      'Successfully delivered and deployed live for the Shorinryu Bukenkan organization in India.',
   },
   {
     id: 'vp-enterprises',
@@ -133,54 +203,25 @@ export const projects = [
       'Delivered a complete business platform with frame ordering, album requests, photo contests with automatic ranking and certificate generation. Currently live.',
   },
   {
-    id: 'school-saas',
-    title: 'School Management SaaS',
-    subtitle: 'Enterprise · Education platform',
-    category: 'enterprise',
-    description:
-      'Full-stack school management with admin dashboards, RBAC, attendance, and marks management.',
-    tech: ['React.js', 'Node.js', 'PostgreSQL'],
-    features: [
-      'Admin dashboards',
-      'Teacher/student management',
-      'Attendance tracking',
-      'Marks management',
-      'RBAC with 4 user roles',
-    ],
-    image: '/school-mng.png',
-    github: null,
-    demo: 'https://karthik-school-mng-sys.vercel.app/',
-    idea:
-      'Schools need a centralized system to manage students, teachers, attendance, and grades.',
-    think:
-      'Decided to build a modular system with role-based access control. Each module could be developed and deployed independently.',
-    design:
-      'Dashboard-focused design with clear data visualization. Admin, teacher, and student views with appropriate permissions.',
-    engineer:
-      'React frontend with Node.js backend and PostgreSQL database. Implemented RBAC with four user roles: admin, teacher, student, parent.',
-    ship:
-      'Delivered a complete school management system with admin dashboards, teacher/student management, attendance tracking, and marks management. Currently live.',
-  },
-  {
     id: 'ai-resume',
     title: 'AI Resume Builder',
     subtitle: 'SaaS · AI-powered career platform',
     category: 'saas',
     description:
-      'AI-powered resume generation with secure auth, payments, and dynamic templates for modern job seekers.',
+      'AI-powered resume generation with ATS scoring, premium templates, real-time content enhancement, and AI interview practice.',
     tech: ['React.js', 'Node.js', 'MySQL', 'Stripe', 'OpenAI API'],
     features: [
       'AI-powered resume generation',
+      'ATS scoring system',
       '15+ professional templates',
-      'Secure authentication',
-      'Stripe payment integration',
-      'Dynamic template rendering',
+      'Secure authentication & Stripe payments',
+      'AI interview practice module',
     ],
     image: '/airesume.png',
     github: null,
     demo: 'https://airesume.codespidey.com/',
     idea:
-      'Job seekers spend hours formatting resumes across different templates. The goal was to build an AI-powered tool that automates formatting.',
+      'Job seekers spend hours formatting resumes across different templates. The goal was to build an AI-powered tool that automates formatting and optimizes for ATS.',
     think:
       'Chose hybrid approach — AI generates structure, user controls content. Best balance of automation and personal control.',
     design:
@@ -188,64 +229,121 @@ export const projects = [
     engineer:
       'React frontend, Node.js backend, MySQL database. Integrated OpenAI API for AI-powered content generation and Stripe for payment processing.',
     ship:
-      'Delivered a working SaaS platform with AI resume generation, 15+ templates, secure authentication, and payment integration.',
+      'Delivered working SaaS platform with AI resume generation, ATS scoring, templates, authentication, and payment integration. Currently live.',
   },
   {
-    id: 'fuel-order',
-    title: 'Petrol & Diesel Ordering',
-    subtitle: 'Enterprise · Fuel logistics',
+    id: 'devwise-tech',
+    title: 'DevWiseTech',
+    subtitle: 'Agency · Technology & engineering services platform',
+    category: 'saas',
+    description:
+      'Stunning high-performance website for DevWiseTech crafting digital success with modern web solutions, services showcase, client testimonials, and quote system.',
+    tech: ['React.js', 'Tailwind CSS', 'Vite', 'Node.js'],
+    features: [
+      'Services showcase & portfolio',
+      'Interactive project inquiry & quote system',
+      'Client testimonials & case studies',
+      'Dark/light mode support',
+      'WhatsApp instant chat integration',
+    ],
+    image: '/project-devwise.png',
+    github: null,
+    demo: 'https://www.devwisetech.com/',
+    idea:
+      'A modern technology agency needed a high-impact digital presence to showcase their engineering prowess and convert prospective clients.',
+    think:
+      'Built with cutting-edge UI/UX aesthetics featuring immersive gradients, dynamic particle effects, and lightning-fast page transitions.',
+    design:
+      'Sleek futuristic tech aesthetic with deep space backgrounds, glowing accents, and impeccably structured service cards.',
+    engineer:
+      'React.js with Vite and Tailwind CSS. Optimized for Core Web Vitals with modular component architecture and responsive mobile layouts.',
+    ship:
+      'Delivered and deployed live at devwisetech.com, successfully driving client engagement and project inquiries.',
+  },
+  {
+    id: 'ocean-student-projects',
+    title: 'Ocean Student Projects',
+    subtitle: 'E-Commerce · Electronics & academic project store',
+    category: 'saas',
+    description:
+      'Comprehensive e-commerce store for educational kits, Arduino boards, sensors, and academic projects with shopping cart, bulk purchase inquiry, and WhatsApp integration.',
+    tech: ['React.js', 'Node.js', 'MySQL', 'Tailwind CSS'],
+    features: [
+      'Educational kits & Arduino catalogue',
+      'Shopping cart & instant checkout',
+      'Bulk purchase inquiry system',
+      'Category filtering & search',
+      'Direct WhatsApp order support',
+    ],
+    image: '/project-ocean.png',
+    github: null,
+    demo: 'https://www.oceanstudentprojects.com/',
+    idea:
+      'Students and researchers needed an accessible online hub to purchase electronic components, Arduino kits, and ready-to-deploy academic projects.',
+    think:
+      'Created an intuitive e-commerce experience tailored for students with clear categorization, pricing, and seamless WhatsApp ordering.',
+    design:
+      'Vibrant green-themed marketplace layout with clean product cards, banner alerts, and rapid navigation.',
+    engineer:
+      'React frontend with Node.js backend and MySQL database. RESTful endpoints for product catalog, cart state, and order dispatch.',
+    ship:
+      'Delivered a fully operational e-commerce platform currently serving students and institutions live.',
+  },
+  {
+    id: 'malairam-sign-led',
+    title: 'Malarampandiyan',
+    subtitle: 'Business · LED sign board sales & service platform',
     category: 'enterprise',
     description:
-      'Fuel ordering system with role-based access, payment management, and comprehensive admin dashboard.',
-    tech: ['Spring Boot', 'Hibernate', 'JSP', 'MySQL'],
+      'Professional portfolio and business website for Malairam Pandiyan Sign LED showcasing custom LED sign boards, illuminated letters, and commercial signage solutions.',
+    tech: ['React.js', 'Tailwind CSS', 'Netlify'],
     features: [
-      'Fuel ordering workflow',
-      'Role-based access control',
-      'Payment management',
-      'Admin dashboard',
-      'Order tracking',
+      'LED sign board showcase gallery',
+      'Services and maintenance booking',
+      'Instant quote inquiry form',
+      'Direct phone & WhatsApp contact',
     ],
-    image: '/projects/fuel.svg',
+    image: '/project-malairam.png',
     github: null,
-    demo: null,
+    demo: 'https://malairampandiyan.netlify.app/',
     idea:
-      'Fuel distribution companies need an efficient way to manage orders, track deliveries, and handle payments.',
+      'A premier sign board manufacturer needed a striking digital showcase to display their illuminated signs and commercial work to business clients.',
     think:
-      'Built a Java-based enterprise solution using Spring Boot for the backend. Chose JSP for server-side rendering.',
+      'Focused on high-impact visual presentation with dark mode styling that accentuates glowing LED signage photography.',
     design:
-      'Functional enterprise design focused on data entry efficiency. Clear forms, tables, and status indicators.',
+      'Modern dark UI with vibrant neon glow highlights, clear call-to-action buttons, and responsive grid galleries.',
     engineer:
-      'Spring Boot backend with Hibernate ORM. JSP templates for the frontend. MySQL database with optimized queries.',
+      'Built using React.js and Tailwind CSS deployed on Netlify for blazing-fast global delivery.',
     ship:
-      'Delivered a complete fuel ordering system with role-based access, payment management, and admin dashboard.',
+      'Delivered and deployed live on Netlify, enabling customers to easily explore sign solutions and request quotes.',
   },
   {
-    id: 'dpc-ride',
-    title: 'DPC Ride Sharing',
-    subtitle: 'Mobile · Real-time mobility',
-    category: 'mobile',
+    id: 'atchaya-pathra-caterers',
+    title: 'Atchaya Pathra Caterers',
+    subtitle: 'Business · Premium catering & events brand website',
+    category: 'enterprise',
     description:
-      'Ride booking app with GPS tracking, payment APIs, and real-time ride status updates.',
-    tech: ['React Native', 'Node.js', 'PostgreSQL'],
+      'Elegant brand and booking platform for Atchaya Pathra Caterers offering premium catering for life\'s most precious moments with gallery, services, and instant booking.',
+    tech: ['React.js', 'Tailwind CSS', 'Netlify'],
     features: [
-      'Ride booking',
-      'GPS tracking',
-      'Payment APIs',
-      'Real-time status updates',
+      'Catering menus & event services showcase',
+      'Photo gallery of spreads and events',
+      'Customer reviews and testimonials',
+      'Instant booking and WhatsApp inquiry',
     ],
-    image: '/Dpc-live.mp4',
+    image: '/project-atchaya.png',
     github: null,
-    demo: null,
+    demo: 'https://atchayapathracaterers.netlify.app/',
     idea:
-      'Build a ride-sharing platform that connects riders with drivers in real-time with GPS tracking and payment processing.',
+      'A top-tier catering service needed a warm, inviting digital presence to showcase their culinary offerings for weddings, parties, and corporate events.',
     think:
-      'Chose React Native for cross-platform mobile development. Node.js backend for real-time capabilities.',
+      'Adopted a warm, traditional-yet-modern aesthetic with golden tones and appetizing imagery to build instant trust with event hosts.',
     design:
-      'Mobile-first design with intuitive ride booking flow. Real-time map integration with driver tracking.',
+      'Soft cream and gold color palette, elegant typography (DM Sans / Syne), and smooth scrolling navigation.',
     engineer:
-      'React Native mobile app with Node.js backend. Implemented GPS tracking, real-time ride status, and payment API integration.',
+      'Developed with React.js and Tailwind CSS, deployed on Netlify with lightning-fast load times.',
     ship:
-      'Delivered a working ride-sharing app with GPS tracking, payment APIs, and real-time status updates.',
+      'Successfully delivered and deployed live for Atchaya Pathra Caterers.',
   },
 ];
 
